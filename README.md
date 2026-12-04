@@ -1,22 +1,37 @@
-# DS-BIU
-Git for Data Science course 858954701
+# DS-BIU: predicting US flight delays
 
-Used Dataset from
+Coursework for the Tabular Data Science course (course 858954701), Bar-Ilan University. Three Jupyter notebooks, built in Google Colab, that analyse and model delays of US domestic flights.
 
-https://www.kaggle.com/datasets/joelmott/flight-delays-dataset
+Dataset: [Flight Delays (Kaggle)](https://www.kaggle.com/datasets/joelmott/flight-delays-dataset). It is over 25 MB, so it is not in the repo; the notebooks load it from Google Drive.
 
-The dataset is over than 25MB therefore we cannot add it to the git.
-The file was loaded from the drive in Colab and not locally, so the work will be less time consuming.
+## Notebooks
 
+### 1. Exploration and baseline: `BIU_DS.ipynb`
 
-## Part 2:
-The file's name is BIU-DS-2.ipynb.
-We also added requirements.txt to clarify library versions and non-standard libraries, such as holidays.
-All the library imports and installations (using pip) are implemented at the beginning of the code for easy installations and imports.
+- Distribution of delays: most flights leave on time or with small delays.
+- Delay against time of day, airline, distance and month
+- Correlation heatmap: departure and arrival delay are strongly correlated.
+- Baseline regression pipeline and its error analysis
 
-## Final Part:
-The file's name is ex4.ipynb, located in ex4 folder.
-the adc_X.csv files are required as they are our datasets.
-We modified the columns of arr_delay 's in order to match the code.
-Instead of working on the departure delays, as we couldn't find sufficient datasets, we decided to work on arrival delays,
-the work is pretty much the same work.
+### 2. Improving the model: `BIU_DS_2.ipynb`
+
+- Error analysis of the baseline: over- and under-estimation, and MSE by delay range
+- Feature correlations. Arrival and departure delay have r ≈ 0.96, fitting `y ≈ 6.19 + 0.92x`.
+- Feature engineering, including US holidays, and a retrained model
+
+### 3. Final project, pattern mining: `ex4/ex4.ipynb`
+
+- Imputation of missing values and preparation of categorical features
+- Association-rule mining with Apriori to find patterns linked to arrival delays, such as specific airlines, airports and times
+- Linear regression and XGBoost, with and without the mined patterns, compared by feature importance
+- Data: `ex4/adc_2.csv`, `ex4/adc_3.csv` and `ex4/adc_4.csv`
+
+## Run
+
+Open a notebook in Google Colab or Jupyter, then install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+The final project has its own `ex4/requirements.txt`.
